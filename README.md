@@ -1,4 +1,4 @@
-# OLAP Demo – README
+# OLAP  – README
 
 Author: Abdiqalaq Issack -243
 
@@ -52,6 +52,22 @@ This dataset is small but sufficient to show OLAP operations.
 
 ----------------------------------------------------
 
+How to Run
+1. Clone the repository.  
+2. Ensure you have Python 3 installed.  
+3. Install dependencies:  
+   pip install pandas numpy seaborn matplotlib  
+4. Run the script:  
+   python olap_demo.py  
+5. The script will:  
+   - Create a SQLite database (olap_demo.db)  
+   - Load employee and department data  
+   - Perform ROLAP, MOLAP, HOLAP operations  
+   - Print results to the console  
+   - Show visualizations in popup windows  
+
+----------------------------------------------------
+
 ROLAP (Relational OLAP)
 ROLAP stores data in relational databases and queries it with SQL.
 
@@ -95,11 +111,18 @@ This balances scalability and speed.
 
 ----------------------------------------------------
 
-OLAP Operations
-- Slice: fix a single dimension (e.g., only HR).  
-- Dice: filter on multiple dimensions (e.g., HR employees with salary > 60k).  
-- Drill Down: move from summary to detailed data.  
-- Roll Up: aggregate detailed data into summaries.
+OLAP Operations with Examples
+- Slice: Fix one dimension.  
+  Example: show only "HR" department → Alice, Charlie, Frank.  
+
+- Dice: Filter on multiple dimensions.  
+  Example: HR employees with salary > 60000 → Alice (70k), Charlie (120k), Frank (90k).  
+
+- Drill Down: Move from summary to detail.  
+  Example: Start with average salary by department, then break down by employee.  
+
+- Roll Up: Aggregate detail to summary.  
+  Example: Total salary by department: HR = 280000, Engineering = 155000, Sales = 60000.  
 
 ----------------------------------------------------
 
@@ -121,6 +144,8 @@ The project generates:
 - Drill-down charts (employee-level detail)  
 - Roll-up charts (department summaries)
 
+These make OLAP operations easier to understand by providing a graphical perspective.
+
 ----------------------------------------------------
 
 Applications
@@ -128,14 +153,19 @@ Applications
 - HR: salary analysis across departments.  
 - Finance: profit/loss by business unit.  
 - Healthcare: patient counts by age, hospital, and diagnosis.  
+- Education: student performance across subjects, grades, and regions.  
 
 ----------------------------------------------------
 
 Conclusion
 OLAP enables multidimensional analysis of data.  
-- ROLAP works well for very large datasets.  
-- MOLAP is faster but memory-bound.  
-- HOLAP offers the best balance in practice.  
+- ROLAP works well for very large datasets stored in relational databases.  
+- MOLAP is faster for repeated queries but limited by memory.  
+- HOLAP combines strengths of both approaches, often used in enterprise BI systems.  
 
-With slice, dice, drill down, and roll up, analysts gain flexible tools for exploring data.  
-This demo uses a toy dataset, but the same techniques apply to enterprise-scale warehouses.
+With slice, dice, drill down, and roll up, analysts can flexibly move between detail and summary.  
+This demo uses a toy dataset, but the same techniques scale to millions of records.  
+
+Overall, OLAP is a cornerstone of business intelligence, supporting decisions in retail, finance, HR, healthcare, and beyond.  
+
+----------------------------------------------------
